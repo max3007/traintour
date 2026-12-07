@@ -1,6 +1,6 @@
 /*
   Dorsale Alta Velocità Torino–Salerno: binari AV con gallerie e ponti.
-  Versione 2.
+  Versione 3 (Torino: riquadro al posto della linea).
 
   Da incollare su https://overpass-turbo.eu, poi Esegui ed Esporta → GeoJSON.
   Salvare il risultato come data/osm/dorsale-av.geojson.
@@ -29,9 +29,9 @@ area["ISO3166-1"="IT"][admin_level=2]->.italia;
 way["railway"="rail"]["highspeed"="yes"](area.italia)->.av;
 
 /* B. Nodi urbani */
-way["railway"="rail"][!"service"]
-  (around:400,
-    45.0717,7.6657, 45.0870,7.6800, 45.1050,7.7050, 45.1271,7.7295)->.torino;
+/* Torino: un riquadro invece di una linea, che nella versione 2
+   passava a est del passante e lo mancava */
+way["railway"="rail"][!"service"](45.060,7.650,45.140,7.750)->.torino;
 way["railway"="rail"][!"service"]
   (around:400,
     45.5234,9.0818, 45.5130,9.1100, 45.5050,9.1350, 45.4950,9.1750,

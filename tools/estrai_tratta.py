@@ -17,7 +17,7 @@ il tracciato vero quando i dati lo permettono.
 
 Uso:
   python3 tools/estrai_tratta.py INGRESSO.geojson USCITA.geojson \
-      --da LAT,LON --a LAT,LON [--nome "Bologna–Firenze"]
+      --da LAT,LON --a LAT,LON [--nome "Bologna–Firenze"] [--aggiungi ALTRO.geojson ...]
 
 Dati © OpenStreetMap contributors, ODbL.
 """
@@ -112,12 +112,15 @@ def main():
     ap.add_argument('ingresso'); ap.add_argument('uscita')
     ap.add_argument('--da', required=True); ap.add_argument('--a', required=True)
     ap.add_argument('--nome', default='')
+    ap.add_argument('--aggiungi', action='append', default=[], help='altri GeoJSON da unire al primo')
     ap.add_argument('--penalita-non-av', type=float, default=5.0)
     ap.add_argument('--salto-corto', type=float, default=60.0)
     ap.add_argument('--salto-lungo', type=float, default=5000.0)
     o = ap.parse_args()
 
     fs = json.load(open(o.ingresso))['features']
+    for extra in o.aggiungi:
+        fs += json.load(open(extra))['features']
     k = lambda p: (round(p[0], 7), round(p[1], 7))
     adj = collections.defaultdict(list)
     for f in fs:

@@ -58,7 +58,8 @@ I livelli sono due: sopra l'architettura delle stazioni, sotto l'ingegneria di g
 ## Cosa resta da fare
 
 - [x] 1. Chiarire lo scopo del progetto. → Solo divulgativo e culturale.
-- [ ] 2. Confermare le soste ed eventualmente aggiungere Tiburtina, Napoli Centrale, Salerno o il ramo Napoli–Bari.
+- [ ] 2. Confermare le soste ed eventualmente aggiungere Tiburtina, Napoli Centrale o Salerno.
+- [ ] 2b. Definire le soste del ramo Napoli–Bari (opere, gallerie e stato dei lavori), estendere la query Overpass a questo ramo e verificare come è mappato su OpenStreetMap, dato che è ancora in costruzione.
 - [ ] 3. Controllare la qualità del 3D su Google Earth ad Afragola, alla Mediopadana e sul ponte sul Po.
 - [ ] 4. Creare il progetto Google Cloud con la fatturazione, attivare la Maps JavaScript API, impostare un tetto di spesa e verificare il prezzo delle mappe 3D.
 - [ ] 5. Verificare che le mappe 3D funzionino con un account italiano, e il limite sui video.

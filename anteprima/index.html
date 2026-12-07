@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dorsale AV: anteprima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/*
+VOICE: strumento di controllo sobrio, notturno: il tracciato come scia di luce.
+IDEA: il quadro sinottico di una sala di controllo ferroviaria, linea luminosa su fondo scuro.
+PICTURE: la dorsale intera sulla mappa vettoriale dell'Italia, colorata per superficie, galleria, ponte e raccordo stimato.
+COLOUR and TYPE: notte blu #0b1622, terra #18232f, luce #f4efe4, ambra gallerie, ciano ponti, rosso stimati; Titillium Web.
+LAYOUT: pannello a sinistra con cifre, legenda, tratte, raccordi e soste; mappa a tutto schermo; sotto 800px mappa sopra e pannello sotto.
+*/
+:root{color-scheme:dark;--mare:#0b1622;--terra:#18232f;--vicini:#121b25;--bordo:#2b3b4c;--pan:#0f1b28;--ink:#e8eef3;--mute:#93a4b4;
+--s:#f4efe4;--g:#f0a830;--p:#59c3e0;--r:#ff5a4e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mare);color:var(--ink);font:16px/1.5 "Titillium Web",system-ui,sans-serif;overflow-x:clip;
+display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);height:100dvh}
+#pan{overflow-y:auto;background:var(--pan);border-right:1px solid var(--bordo);padding:24px 22px 32px}
+#mappa{height:100%;background:var(--mare)}
+h1{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:17px;margin:26px 0 8px;font-weight:600}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:14px}
+.cifre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.cifra b{display:block;font-size:32px;line-height:1.05;font-weight:700;white-space:nowrap}
+.cifra span{font-size:14px;color:var(--mute)}
+.leg{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;border-bottom:1px solid var(--bordo)}
+.leg input{width:20px;height:20px;accent-color:var(--s);margin:0}
+.leg i{flex:none;width:34px;height:0;border-top:4px solid}
+.leg .km{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--bordo);text-align:left}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#16263a}
+button{font:inherit;font-size:15px;color:var(--ink);background:#1b2c3f;border:1px solid var(--bordo);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#23384f}
+:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+a{color:var(--p)}
+.voce{padding:10px 0;border-bottom:1px solid var(--bordo);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.voce .az{display:flex;gap:8px;align-items:center}
+.voce .det{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--s);color:var(--mare);font-weight:700;font-size:14px;margin-right:8px;flex:none}
+.num.sobrio{background:transparent;color:var(--s);border:2px solid var(--s)}
+#stato{position:absolute;z-index:500;left:50%;top:16px;transform:translateX(-50%);background:var(--pan);border:1px solid var(--bordo);padding:8px 14px;border-radius:6px;font-size:15px}
+.fonti{margin-top:28px;font-size:13px;color:var(--mute)}
+.leaflet-container{font:inherit;background:var(--mare)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--pan);color:var(--ink);border:1px solid var(--bordo)}
+.leaflet-popup-content{font-size:15px;line-height:1.45;margin:12px 16px}
+.leaflet-popup-content b{font-size:16px}
+.leaflet-bar a{background:var(--pan);color:var(--ink);border-color:var(--bordo)}
+.leaflet-bar a:hover{background:#1b2c3f}
+.leaflet-control-attribution{background:rgba(11,22,34,.85)!important;color:var(--mute)}
+.leaflet-control-attribution a{color:var(--p)}
+.etichetta{background:transparent;border:0;box-shadow:none;color:var(--ink);font-weight:600;font-size:13px;text-shadow:0 0 3px var(--mare),0 0 6px var(--mare)}
+.etichetta::before{display:none}
+.senza-etichette .etichetta{display:none}
+@media(max-width:800px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:58dvh auto;height:auto}
+ #mappa{order:-1;height:58dvh;position:sticky;top:0;z-index:1}
+ #pan{border-right:0;border-top:1px solid var(--bordo);position:relative;z-index:2}
+ h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+<aside id="pan">
+ <h1>Dorsale AV Torino–Salerno</h1>
+ <p class="mute">Anteprima 2D del tracciato ricavato da OpenStreetMap, per controllare la linea prima del prototipo 3D. Tocca un tratto per i dettagli.</p>
+ <div class="cifre" id="cifre"></div>
+ <h2>Legenda</h2>
+ <div id="legenda"></div>
+ <h2>Tratte</h2>
+ <table><thead><tr><th>Tratta</th><th class="n">km</th><th class="n">galleria</th></tr></thead><tbody id="tratte"></tbody></table>
+ <h2>Raccordi stimati</h2>
+ <p class="mute">Tratti tracciati in linea retta dove i dati OSM scaricati si interrompono. Vanno sostituiti con il binario vero.</p>
+ <div id="raccordi"></div>
+ <h2>Soste</h2>
+ <p class="mute">Cerchio pieno: sosta normale. Cerchio vuoto: sosta sobria. Coordinate in parte indicative.</p>
+ <div id="soste"></div>
+ <p class="fonti">Tracciato: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, licenza ODbL. Contorni: Natural Earth. Nessuna mappa di sfondo: la pagina non può caricare tasselli esterni, per il contesto usa i link «OSM».</p>
+</aside>
+<div id="mappa"><div id="stato">Carico il tracciato…</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const TIPI = {
+  s: { nome: 'Superficie', col: 'var(--s)', hex: '#f4efe4', w: 3, dash: null },
+  g: { nome: 'Galleria', col: 'var(--g)', hex: '#f0a830', w: 3, dash: '6 5' },
+  p: { nome: 'Ponte o viadotto', col: 'var(--p)', hex: '#59c3e0', w: 4, dash: null },
+  r: { nome: 'Raccordo stimato', col: 'var(--r)', hex: '#ff5a4e', w: 5, dash: '3 6' },
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const km = (m) => (m / 1000).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const osm = (lat, lng, z = 16) => `https://www.openstreetmap.org/#map=${z}/${lat.toFixed(5)}/${lng.toFixed(5)}`;
+const stato = document.getElementById('stato');
+
+const mappa = L.map('mappa', { zoomSnap: 0.5, attributionControl: true, preferCanvas: true }).setView([42.9, 11.6], 6);
+mappa.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Natural Earth');
+const rend = L.canvas({ tolerance: 8 });
+
+async function carica(f) {
+  const r = await fetch(f);
+  if (!r.ok) throw new Error(f + ': ' + r.status);
+  return r.json();
+}
+
+Promise.all([carica('italia.json'), carica('dorsale.json'), carica('soste.json')]).then(([paesi, dorsale, soste]) => {
+  stato.remove();
+  for (const p of paesi) {
+    L.polygon(p.anelli, { renderer: rend, interactive: false, stroke: true, color: '#2b3b4c', weight: 1,
+      fillColor: p.id === '380' || p.id === '674' || p.id === '336' ? '#18232f' : '#121b25', fillOpacity: 1 }).addTo(mappa);
+  }
+
+  const livelli = { s: L.layerGroup(), g: L.layerGroup(), p: L.layerGroup(), r: L.layerGroup() };
+  const tot = { s: 0, g: 0, p: 0, r: 0 };
+  const tratte = new Map();
+  const raccordi = [];
+  for (const sg of dorsale.segmenti) {
+    const T = TIPI[sg.t];
+    tot[sg.t] += sg.l;
+    const tr = tratte.get(sg.tr) || { l: 0, g: 0, b: L.latLngBounds(sg.c) };
+    tr.l += sg.l; if (sg.t === 'g') tr.g += sg.l; tr.b.extend(sg.c); tratte.set(sg.tr, tr);
+    const mid = sg.c[Math.floor(sg.c.length / 2)];
+    const linea = L.polyline(sg.c, { renderer: rend, color: T.hex, weight: T.w, dashArray: T.dash, opacity: 0.95 });
+    linea.bindPopup(`<b>${esc(T.nome)}</b><br>${sg.n ? esc(sg.n) + '<br>' : ''}Tratta ${esc(sg.tr)} · ${km(sg.l)} km<br><a href="${osm(mid[0], mid[1])}">Apri su OSM</a>`);
+    linea.addTo(livelli[sg.t]);
+    if (sg.t === 'r' && sg.l > 30) raccordi.push({ ...sg, mid });
+  }
+  // superficie sotto, poi gallerie e ponti, raccordi in cima
+  for (const k of ['s', 'g', 'p', 'r']) livelli[k].addTo(mappa);
+
+  const totale = tot.s + tot.g + tot.p + tot.r;
+  document.getElementById('cifre').innerHTML = [
+    [km(totale), 'km in tutto'], [km(tot.g), 'km in galleria'], [km(tot.p), 'km su ponti e viadotti'], [km(tot.r), 'km di raccordi stimati'],
+  ].map(([v, t]) => `<div class="cifra"><b>${v}</b><span>${t}</span></div>`).join('');
+
+  document.getElementById('legenda').innerHTML = Object.entries(TIPI).map(([k, T]) =>
+    `<label class="leg"><input type="checkbox" checked data-k="${k}"><i style="border-color:${T.col};${T.dash ? 'border-top-style:dashed' : ''}"></i>${T.nome}<span class="km">${km(tot[k])} km</span></label>`).join('');
+  document.getElementById('legenda').addEventListener('change', (e) => {
+    const k = e.target.dataset.k; if (!k) return;
+    e.target.checked ? livelli[k].addTo(mappa) : livelli[k].remove();
+  });
+
+  const tb = document.getElementById('tratte');
+  tb.innerHTML = [...tratte].map(([n, t], i) =>
+    `<tr class="cl" tabindex="0" data-i="${i}"><td>${esc(n.replace('-', '–'))}</td><td class="n">${km(t.l)}</td><td class="n">${Math.round(t.g / t.l * 100)}%</td></tr>`).join('');
+  const bounds = [...tratte.values()].map((t) => t.b);
+  const vaiTratta = (e) => { const r = e.target.closest('tr[data-i]'); if (r) mappa.flyToBounds(bounds[r.dataset.i], { padding: [30, 30], duration: 0.8 }); };
+  tb.addEventListener('click', vaiTratta);
+  tb.addEventListener('keydown', (e) => { if (e.key === 'Enter') vaiTratta(e); });
+
+  raccordi.sort((a, b) => b.l - a.l);
+  const rc = document.getElementById('raccordi');
+  rc.innerHTML = raccordi.length ? raccordi.map((r, i) =>
+    `<div class="voce"><span>${esc(r.tr.replace('-', '–'))} · <b>${r.l >= 1000 ? km(r.l) + ' km' : r.l + ' m'}</b></span>
+     <span class="az"><button data-r="${i}">Mostra</button><a href="${osm(r.mid[0], r.mid[1], 15)}">OSM</a></span>
+     <span class="det">${r.mid[0].toFixed(4)}, ${r.mid[1].toFixed(4)}</span></div>`).join('') : '<p>Nessuno.</p>';
+  rc.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-r]'); if (!b) return;
+    mappa.flyToBounds(L.latLngBounds(raccordi[b.dataset.r].c).pad(1.5), { maxZoom: 15, duration: 0.8 });
+  });
+
+  soste.sort((a, b) => a.ordine - b.ordine);
+  for (const s of soste) {
+    L.circleMarker([s.lat, s.lng], { renderer: rend, radius: 8, weight: 3, color: '#f4efe4',
+      fillColor: s.tono === 'sobrio' ? '#0b1622' : '#f4efe4', fillOpacity: 1 })
+      .bindTooltip(`${s.ordine}. ${esc(s.nome.it)}`, { permanent: true, direction: 'right', offset: [10, 0], className: 'etichetta' })
+      .bindPopup(`<b>${s.ordine}. ${esc(s.nome.it)}</b><br>${esc(s.nome.en)}${s.nota ? '<br><span style="color:#93a4b4">' + esc(s.nota) + '</span>' : ''}<br><a href="${osm(s.lat, s.lng, 17)}">Apri su OSM</a>`)
+      .addTo(mappa);
+  }
+  const ss = document.getElementById('soste');
+  ss.innerHTML = soste.map((s, i) =>
+    `<div class="voce"><span style="display:flex;align-items:center"><span class="num${s.tono === 'sobrio' ? ' sobrio' : ''}">${s.ordine}</span>${esc(s.nome.it)}</span>
+     <span class="az"><button data-s="${i}">Mostra</button></span>${s.nota ? `<span class="det">${esc(s.nota)}</span>` : ''}</div>`).join('');
+  ss.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-s]'); if (!b) return;
+    const s = soste[b.dataset.s]; mappa.flyTo([s.lat, s.lng], s.tipo === 'tratta' ? 10 : 15, { duration: 0.8 });
+  });
+
+  // sugli schermi stretti le etichette delle soste si sovrappongono a zoom bassi
+  const etichette = () => mappa.getContainer().classList.toggle('senza-etichette', mappa.getSize().x < 600 && mappa.getZoom() < 7.5);
+  mappa.on('zoomend resize', etichette);
+  mappa.fitBounds(L.latLngBounds(bounds.flatMap((b) => [b.getSouthWest(), b.getNorthEast()])), { padding: [20, 20] });
+  etichette();
+}).catch((err) => { stato.textContent = 'Non riesco a caricare i dati: ' + err.message; });
+}
+</script>
+</body>
+</html>

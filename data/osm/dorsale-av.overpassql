@@ -1,41 +1,63 @@
 /*
   Dorsale Alta Velocità Torino–Salerno: binari AV con gallerie e ponti.
+  Versione 2.
+
   Da incollare su https://overpass-turbo.eu, poi Esegui ed Esporta → GeoJSON.
   Salvare il risultato come data/osm/dorsale-av.geojson.
 
-  Come funziona: prende i binari con highspeed=yes entro 6 km da una linea
-  spezzata che segue la dorsale (around con più coppie lat,lon).
-  I punti della spezzata sono approssimati: controllare sulla mappa che
-  non manchino tratti e che non entrino rami di altre linee vicino ai nodi
-  (Milano, Bologna, Firenze, Roma, Napoli). I rami in eccesso si tolgono
-  dopo, in fase di pulizia del GeoJSON.
+  Rispetto alla versione 1, che usava un corridoio di 6 km e lasciava buchi:
+  A. prende tutti i binari AV d'Italia, senza corridoio;
+  B. aggiunge i binari di linea (non di servizio) nei nodi di Torino,
+     Milano, Firenze e Roma, dove i treni AV passano su binari non
+     marcati come AV;
+  C. aggiunge i binari di linea nei quattro buchi trovati nella versione 1
+     (Santhià–Novara, Parma, uscita da Roma, Frosinone), nel caso siano
+     tratti non marcati come AV;
+  D. il passante AV di Firenze (Belfiore), ancora in costruzione.
+
+  Il risultato contiene più del necessario (altre linee AV, binari di
+  stazione): il tracciato unico si ricava poi con tools/estrai_tratta.py.
 
   Dati © OpenStreetMap contributors, licenza ODbL:
   https://www.openstreetmap.org/copyright
 */
-[out:json][timeout:180];
+[out:json][timeout:300];
 
-way["railway"="rail"]["highspeed"="yes"]
-  (around:6000,
-    45.072,7.666,  45.140,7.780,  45.200,7.930,  45.360,8.170,   /* Torino → Santhià */
-    45.450,8.620,  45.460,8.880,  45.520,9.060,  45.500,9.130,   /* Novara → Milano Certosa */
-    45.486,9.205,  45.433,9.239,  45.360,9.330,  45.300,9.520,   /* Milano C.le → Lodi */
-    45.070,9.730,  44.930,9.920,  44.860,10.070, 44.780,10.330,  /* Piacenza (Po) → Parma */
-    44.724,10.650, 44.630,10.930, 44.530,11.230, 44.506,11.343,  /* Mediopadana → Bologna */
-    44.460,11.360, 44.370,11.330, 44.220,11.330, 44.120,11.380,  /* Appennino: Pianoro → Firenzuola */
-    43.980,11.320, 43.830,11.230, 43.776,11.248, 43.770,11.320,  /* Vaglia → Firenze */
-    43.660,11.450, 43.530,11.570, 43.460,11.870, 43.340,11.920,  /* Direttissima → Arezzo */
-    43.020,11.950, 42.720,12.110, 42.460,12.390, 42.250,12.550,  /* Chiusi → Orte → Sabina */
-    42.000,12.550, 41.910,12.531, 41.901,12.502, 41.890,12.560,  /* Settebagni → Roma */
-    41.800,12.900, 41.710,13.130, 41.620,13.360, 41.530,13.550,  /* Roma → Frosinone */
-    41.470,13.850, 41.250,14.070, 41.040,14.310, 40.940,14.320,  /* Cassino → Afragola */
-    40.853,14.272, 40.830,14.500, 40.800,14.620, 40.740,14.640,  /* Napoli → Nocera */
-    40.675,14.772                                                /* Salerno */
-  )->.av;
+area["ISO3166-1"="IT"][admin_level=2]->.italia;
 
-/* Passante AV di Firenze (Belfiore), ancora in costruzione */
+/* A. Tutti i binari AV d'Italia */
+way["railway"="rail"]["highspeed"="yes"](area.italia)->.av;
+
+/* B. Nodi urbani */
+way["railway"="rail"][!"service"]
+  (around:400,
+    45.0717,7.6657, 45.0870,7.6800, 45.1050,7.7050, 45.1271,7.7295)->.torino;
+way["railway"="rail"][!"service"]
+  (around:400,
+    45.5234,9.0818, 45.5130,9.1100, 45.5050,9.1350, 45.4950,9.1750,
+    45.4862,9.2047, 45.4840,9.2360, 45.4600,9.2400, 45.4321,9.2399)->.milano;
+way["railway"="rail"][!"service"]
+  (around:400,
+    43.8116,11.2292, 43.7767,11.2477, 43.7850,11.2620, 43.7770,11.2800,
+    43.7720,11.3000, 43.7700,11.3200)->.firenze;
+way["railway"="rail"][!"service"]
+  (around:400,
+    41.9879,12.5125, 41.9430,12.5105, 41.9250,12.5200, 41.9100,12.5310,
+    41.9009,12.5015, 41.8950,12.5250, 41.8991,12.5543)->.roma;
+
+/* C. Buchi della versione 1 */
+way["railway"="rail"][!"service"]
+  (around:3000, 45.4185,8.1813, 45.4620,8.3980)->.santhia;
+way["railway"="rail"][!"service"]
+  (around:2000, 44.8534,10.2846, 44.8275,10.3818)->.parma;
+way["railway"="rail"][!"service"]
+  (around:2000, 41.9192,12.6688, 41.9016,12.7343)->.romaest;
+way["railway"="rail"][!"service"]
+  (around:3000, 41.5849,13.2869, 41.5203,13.4344)->.frosinone;
+
+/* D. Passante AV di Firenze, in costruzione */
 way["railway"="construction"]["construction"="rail"]
   (around:3000, 43.786,11.242, 43.776,11.300)->.cantieri;
 
-(.av; .cantieri;);
+(.av; .torino; .milano; .firenze; .roma; .santhia; .parma; .romaest; .frosinone; .cantieri;);
 out geom;

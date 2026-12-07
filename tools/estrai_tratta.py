@@ -4,7 +4,16 @@ Il GeoJSON OSM ha i due binari mappati separatamente e molti raccordi.
 Qui si costruisce il grafo dei binari, si cerca il percorso più breve
 tra i nodi più vicini ai due punti dati (penalizzando i binari non AV)
 e si scrive una FeatureCollection di segmenti consecutivi, ciascuno con
-tipo (superficie / galleria / ponte), nome e lunghezza.
+tipo (superficie / galleria / ponte / raccordo_stimato), nome e lunghezza.
+
+Nei nodi urbani la query non scarica gli scambi (binari con service=*),
+quindi restano piccoli salti fra binari vicini. Il programma li supera con
+collegamenti in linea retta, molto penalizzati:
+  - fra vertici a meno di --salto-corto metri (default 60);
+  - da un capolinea morto al vertice più vicino di un altro pezzo di rete,
+    fino a --salto-lungo metri (default 5000).
+Questi tratti escono come tipo "raccordo_stimato" e vanno sostituiti con
+il tracciato vero quando i dati lo permettono.
 
 Uso:
   python3 tools/estrai_tratta.py INGRESSO.geojson USCITA.geojson \
@@ -23,6 +32,8 @@ def hav(a, b):
 
 
 def tipo(p):
+    if p.get('_stimato'):
+        return 'raccordo_stimato'
     if p.get('tunnel') not in (None, 'no'):
         return 'galleria'
     if p.get('bridge') not in (None, 'no'):
@@ -34,12 +45,76 @@ def nome(p):
     return p.get('tunnel:name') or p.get('bridge:name') or p.get('name') or ''
 
 
+STIMATO = {'_stimato': True}
+
+
+def griglia(punti, cella):
+    g = collections.defaultdict(list)
+    for v in punti:
+        g[(int(v[0] / cella), int(v[1] / cella))].append(v)
+    return g
+
+
+def vicini(g, v, cella, r=1):
+    cx, cy = int(v[0] / cella), int(v[1] / cella)
+    for dx in range(-r, r + 1):
+        for dy in range(-r, r + 1):
+            yield from g.get((cx + dx, cy + dy), ())
+
+
+def collega(adj, a, b, d, peso):
+    adj[a].append((b, d * peso, STIMATO))
+    adj[b].append((a, d * peso, STIMATO))
+
+
+def componenti(adj):
+    comp = {}
+    for v in adj:
+        if v in comp:
+            continue
+        comp[v] = v; pila = [v]
+        while pila:
+            u = pila.pop()
+            for w, _, _ in adj[u]:
+                if w not in comp:
+                    comp[w] = v; pila.append(w)
+    return comp
+
+
+def aggiungi_salti(adj, corto, lungo):
+    # salti corti: vertici vicinissimi di binari diversi (scambi mancanti)
+    cella = corto / 111000 * 1.5
+    g = griglia(list(adj), cella)
+    for v in list(adj):
+        gia = {w for w, _, _ in adj[v]}
+        for w in vicini(g, v, cella):
+            if w != v and w not in gia and w > v:
+                d = hav(v, w)
+                if d <= corto:
+                    collega(adj, v, w, d, 20.0)
+    # salti lunghi: da ogni capolinea morto al pezzo di rete più vicino
+    comp = componenti(adj)
+    cella = lungo / 111000
+    g = griglia(list(adj), cella)
+    for v in [v for v, e in adj.items() if sum(1 for _, _, q in e if q is not STIMATO) == 1]:
+        migliore = None
+        for w in vicini(g, v, cella):
+            if comp[w] != comp[v]:
+                d = hav(v, w)
+                if d <= lungo and (migliore is None or d < migliore[0]):
+                    migliore = (d, w)
+        if migliore:
+            collega(adj, v, migliore[1], migliore[0], 50.0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('ingresso'); ap.add_argument('uscita')
     ap.add_argument('--da', required=True); ap.add_argument('--a', required=True)
     ap.add_argument('--nome', default='')
     ap.add_argument('--penalita-non-av', type=float, default=5.0)
+    ap.add_argument('--salto-corto', type=float, default=60.0)
+    ap.add_argument('--salto-lungo', type=float, default=5000.0)
     o = ap.parse_args()
 
     fs = json.load(open(o.ingresso))['features']
@@ -56,6 +131,8 @@ def main():
             d = hav(a, b)
             adj[k(a)].append((k(b), d * pen, p))
             adj[k(b)].append((k(a), d * pen, p))
+
+    aggiungi_salti(adj, o.salto_corto, o.salto_lungo)
 
     def vicino(s):
         lat, lon = map(float, s.split(','))

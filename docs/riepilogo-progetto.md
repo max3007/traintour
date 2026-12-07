@@ -63,7 +63,7 @@ I livelli sono due: sopra l'architettura delle stazioni, sotto l'ingegneria di g
 - [ ] 3. Controllare la qualità del 3D su Google Earth ad Afragola, alla Mediopadana e sul ponte sul Po.
 - [ ] 4. Creare il progetto Google Cloud con la fatturazione, attivare la Maps JavaScript API, impostare un tetto di spesa e verificare il prezzo delle mappe 3D.
 - [ ] 5. Verificare che le mappe 3D funzionino con un account italiano, e il limite sui video.
-- [ ] 6. Scrivere la query Overpass ed esportare la dorsale in GeoJSON. → La versione 1 ha dato una linea con buchi (nodi di Torino, Milano, Firenze e Roma; Santhià–Novara, Parma, due tratti tra Roma e Frosinone). Da eseguire la versione 2. La tratta Bologna–Firenze invece è completa ed è già estratta in `data/osm/bologna-firenze.geojson` (91,5 km da binario a binario, di cui 80,5 in galleria) con `tools/estrai_tratta.py`.
+- [x] 6. Scrivere la query Overpass ed esportare la dorsale in GeoJSON. → Fatto con la versione 2 della query. Dati grezzi in `data/osm/dorsale-av.geojson`; dorsale unica Torino–Salerno in `data/osm/dorsale.geojson` (983 km: 228 in galleria, 153 su ponti e viadotti), ricavata con `tools/estrai_tratta.py`. Restano 6,9 km di raccordi stimati in linea retta, quasi tutti nei nodi di Torino (passante Porta Susa–Stura, 3,8 km) e Milano (intorno a Centrale), da sostituire con il tracciato vero.
 - [x] 7. Definire lo schema dei dati di soste e schede.
 - [ ] 8. Costruire il prototipo minimo, cioè la sola tratta Bologna–Firenze, e provarlo anche sul telefono.
 - [x] 9. Decidere la lingua, solo italiano oppure anche inglese. → Italiano e inglese; serve anche un selettore di lingua nell'interfaccia.

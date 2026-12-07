@@ -1,0 +1,271 @@
+{
+  "versione": 1,
+  "soste": [
+    {
+      "id": "torino-porta-susa",
+      "ordine": 1,
+      "tipo": "stazione",
+      "livelli": ["sopra"],
+      "tono": "normale",
+      "nome": { "it": "Torino Porta Susa", "en": "Torino Porta Susa" },
+      "sintesi": {
+        "it": "Una galleria in acciaio e vetro lunga circa 385 m, quanto un Frecciarossa.",
+        "en": "A steel-and-glass gallery about 385 m long, as long as a Frecciarossa train."
+      },
+      "autori": ["AREP", "Silvio d'Ascia", "Agostino Magnaghi"],
+      "anni": "2013",
+      "posizione": { "lat": 45.0717, "lng": 7.6657 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "La scia del treno attraversa tutta la galleria.",
+          "en": "The train's light trail runs the full length of the gallery."
+        },
+        "volo": "flyTo",
+        "durataMs": 8000,
+        "camera": { "center": { "lat": 45.0717, "lng": 7.6657, "altitude": 0 }, "range": 700, "tilt": 65, "heading": 0 }
+      },
+      "scheda": { "it": "schede/it/torino-porta-susa.html", "en": "schede/en/torino-porta-susa.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Coordinate e camera indicative." }
+    },
+    {
+      "id": "milano-centrale",
+      "ordine": 2,
+      "tipo": "stazione",
+      "livelli": ["sopra"],
+      "tono": "sobrio",
+      "nome": { "it": "Milano Centrale", "en": "Milano Centrale" },
+      "sintesi": {
+        "it": "Progetto di Ulisse Stacchini, vincitore del concorso del 1912; inaugurata nel 1931.",
+        "en": "Designed by Ulisse Stacchini, winner of the 1912 competition; opened in 1931."
+      },
+      "memoria": {
+        "it": "Dal binario 21 partirono le deportazioni del 1943-44.",
+        "en": "Platform 21 was the departure point of the deportations of 1943–44."
+      },
+      "autori": ["Ulisse Stacchini"],
+      "anni": "1912–1931",
+      "posizione": { "lat": 45.4862, "lng": 9.2047 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "Discesa dalla facciata verso il binario 21.",
+          "en": "A descent from the façade towards Platform 21."
+        },
+        "volo": "flyTo",
+        "durataMs": 10000,
+        "camera": { "center": { "lat": 45.4862, "lng": 9.2047, "altitude": 0 }, "range": 600, "tilt": 60, "heading": 0 }
+      },
+      "scheda": { "it": "schede/it/milano-centrale.html", "en": "schede/en/milano-centrale.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Coordinate e camera indicative." }
+    },
+    {
+      "id": "ponte-po-piacenza",
+      "ordine": 3,
+      "tipo": "opera",
+      "livelli": ["sotto"],
+      "tono": "normale",
+      "nome": { "it": "Ponte sul Po (Piacenza)", "en": "Bridge over the Po (Piacenza)" },
+      "sintesi": {
+        "it": "Ponte strallato di circa 400 m, raggiunto dal viadotto Piacenza, lungo oltre 5 km.",
+        "en": "A cable-stayed bridge of about 400 m, approached by the Piacenza viaduct, more than 5 km long."
+      },
+      "posizione": { "lat": 45.065, "lng": 9.735 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "Passaggio radente sugli stralli.",
+          "en": "A low pass over the stay cables."
+        },
+        "volo": "flyTo",
+        "durataMs": 8000,
+        "camera": { "center": { "lat": 45.065, "lng": 9.735, "altitude": 0 }, "range": 900, "tilt": 75, "heading": 90 }
+      },
+      "scheda": { "it": "schede/it/ponte-po-piacenza.html", "en": "schede/en/ponte-po-piacenza.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Posizione del ponte molto approssimata: ricavarla dal GeoJSON OSM (bridge=yes)." }
+    },
+    {
+      "id": "reggio-emilia-mediopadana",
+      "ordine": 4,
+      "tipo": "stazione",
+      "livelli": ["sopra"],
+      "tono": "normale",
+      "nome": { "it": "Reggio Emilia AV Mediopadana", "en": "Reggio Emilia AV Mediopadana" },
+      "sintesi": {
+        "it": "Progetto di Santiago Calatrava, 2013. Unica fermata AV tra Milano e Bologna, accanto all'A1.",
+        "en": "Designed by Santiago Calatrava, 2013. The only high-speed stop between Milan and Bologna, alongside the A1 motorway."
+      },
+      "autori": ["Santiago Calatrava"],
+      "anni": "2013",
+      "posizione": { "lat": 44.7243, "lng": 10.6496 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "La camera segue le onde della copertura.",
+          "en": "The camera follows the waves of the roof."
+        },
+        "volo": "flyAround",
+        "durataMs": 12000,
+        "giri": 0.5,
+        "camera": { "center": { "lat": 44.7243, "lng": 10.6496, "altitude": 0 }, "range": 700, "tilt": 60, "heading": 0 }
+      },
+      "scheda": { "it": "schede/it/reggio-emilia-mediopadana.html", "en": "schede/en/reggio-emilia-mediopadana.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Coordinate e camera indicative." }
+    },
+    {
+      "id": "bologna-centrale",
+      "ordine": 5,
+      "tipo": "stazione",
+      "livelli": ["sopra", "sotto"],
+      "tono": "sobrio",
+      "nome": { "it": "Bologna Centrale", "en": "Bologna Centrale" },
+      "sintesi": {
+        "it": "Sotto la stazione storica, la stazione AV: una cavità di circa 640 × 56 m, profonda 23 m, di Isozaki e Maffei con Arup.",
+        "en": "Beneath the historic station lies the high-speed station: a cavity about 640 × 56 m and 23 m deep, by Isozaki and Maffei with Arup."
+      },
+      "memoria": {
+        "it": "L'orologio è fermo alle 10:25 del 2 agosto 1980, l'ora della strage.",
+        "en": "The clock is stopped at 10:25 on 2 August 1980, the time of the massacre."
+      },
+      "autori": ["Arata Isozaki", "Andrea Maffei", "Arup"],
+      "posizione": { "lat": 44.5058, "lng": 11.3428 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "Ferma sull'orologio, poi la cavità in trasparenza.",
+          "en": "A still shot of the clock, then the cavity seen through the ground."
+        },
+        "volo": "flyTo",
+        "durataMs": 10000,
+        "camera": { "center": { "lat": 44.5058, "lng": 11.3428, "altitude": 0 }, "range": 500, "tilt": 55, "heading": 180 }
+      },
+      "sotterranei": [
+        {
+          "id": "bologna-av-cavita",
+          "nome": { "it": "Stazione AV sotterranea", "en": "Underground high-speed station" },
+          "posizione": { "lat": 44.5058, "lng": 11.3428, "altitude": -23 },
+          "misure": { "lunghezza_m": 640, "larghezza_m": 56, "profondita_m": 23 },
+          "fonti": []
+        }
+      ],
+      "scheda": { "it": "schede/it/bologna-centrale.html", "en": "schede/en/bologna-centrale.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Posizione e orientamento della cavità da ricavare dalle planimetrie pubblicate." }
+    },
+    {
+      "id": "bologna-firenze",
+      "ordine": 6,
+      "tipo": "tratta",
+      "livelli": ["sotto"],
+      "tono": "normale",
+      "nome": { "it": "Bologna–Firenze: la linea sotto l'Appennino", "en": "Bologna–Florence: the line beneath the Apennines" },
+      "sintesi": {
+        "it": "Su 78,5 km, 73,8 sono in galleria. Vaglia circa 18,7 km, Firenzuola circa 15,3 km, con fino a 600-700 m di roccia sopra.",
+        "en": "Of its 78.5 km, 73.8 run in tunnels. Vaglia is about 18.7 km long and Firenzuola about 15.3 km, with up to 600–700 m of rock overhead."
+      },
+      "posizione": { "lat": 44.1, "lng": 11.33 },
+      "tratta": { "da": "bologna-centrale", "a": "firenze" },
+      "inquadratura": {
+        "descrizione": {
+          "it": "Profilo in sezione della montagna e scia vista attraverso la roccia.",
+          "en": "A cross-section of the mountain, with the trail seen through the rock."
+        },
+        "volo": "flyTo",
+        "durataMs": 15000,
+        "camera": { "center": { "lat": 44.1, "lng": 11.33, "altitude": 0 }, "range": 40000, "tilt": 55, "heading": 270 }
+      },
+      "scheda": { "it": "schede/it/bologna-firenze.html", "en": "schede/en/bologna-firenze.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Profilo in sezione da costruire dalle quote pubblicate." }
+    },
+    {
+      "id": "firenze",
+      "ordine": 7,
+      "tipo": "stazione",
+      "livelli": ["sopra", "sotto"],
+      "tono": "normale",
+      "nome": { "it": "Firenze Santa Maria Novella e Belfiore", "en": "Florence Santa Maria Novella and Belfiore" },
+      "sintesi": {
+        "it": "Santa Maria Novella è del Gruppo Toscano guidato da Michelucci (concorso del 1932). La stazione AV Belfiore, di Foster e Arup, è profonda circa 25 m; il passante è formato da due gallerie di circa 5 km. Fine lavori prevista entro il 2029.",
+        "en": "Santa Maria Novella is the work of the Gruppo Toscano led by Michelucci (1932 competition). Belfiore, the high-speed station by Foster and Arup, is about 25 m deep; the cross-city link consists of two tunnels of about 5 km. Completion is expected by 2029."
+      },
+      "autori": ["Gruppo Toscano", "Giovanni Michelucci", "Foster + Partners", "Arup"],
+      "anni": "1932–1935; Belfiore in costruzione",
+      "posizione": { "lat": 43.7764, "lng": 11.248 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "Santa Maria Novella in superficie, Belfiore come cantiere aperto.",
+          "en": "Santa Maria Novella above ground, Belfiore as an open construction site."
+        },
+        "volo": "flyTo",
+        "durataMs": 10000,
+        "camera": { "center": { "lat": 43.7790, "lng": 11.2460, "altitude": 0 }, "range": 1200, "tilt": 60, "heading": 0 }
+      },
+      "sotterranei": [
+        {
+          "id": "firenze-belfiore",
+          "nome": { "it": "Stazione AV Belfiore", "en": "Belfiore high-speed station" },
+          "posizione": { "lat": 43.7865, "lng": 11.242, "altitude": -25 },
+          "misure": { "profondita_m": 25 },
+          "fonti": []
+        }
+      ],
+      "scheda": { "it": "schede/it/firenze.html", "en": "schede/en/firenze.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Anni di SMN da confermare; posizione di Belfiore indicativa." }
+    },
+    {
+      "id": "roma-termini",
+      "ordine": 8,
+      "tipo": "stazione",
+      "livelli": ["sopra"],
+      "tono": "normale",
+      "nome": { "it": "Roma Termini", "en": "Roma Termini" },
+      "sintesi": {
+        "it": "Le ali laterali sono di Angiolo Mazzoni. Il \"Dinosauro\" di Montuori e Vitellozzi, del 1950, segue le mura serviane.",
+        "en": "The side wings are by Angiolo Mazzoni. The \"Dinosaur\" by Montuori and Vitellozzi, from 1950, follows the Servian Walls."
+      },
+      "autori": ["Angiolo Mazzoni", "Eugenio Montuori", "Annibale Vitellozzi"],
+      "anni": "1950",
+      "posizione": { "lat": 41.9009, "lng": 12.5015 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "La camera scorre lungo la pensilina fino alle mura.",
+          "en": "The camera glides along the canopy to the walls."
+        },
+        "volo": "flyTo",
+        "durataMs": 10000,
+        "camera": { "center": { "lat": 41.9009, "lng": 12.5015, "altitude": 0 }, "range": 500, "tilt": 65, "heading": 315 }
+      },
+      "scheda": { "it": "schede/it/roma-termini.html", "en": "schede/en/roma-termini.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Coordinate e camera indicative." }
+    },
+    {
+      "id": "napoli-afragola",
+      "ordine": 9,
+      "tipo": "stazione",
+      "livelli": ["sopra"],
+      "tono": "normale",
+      "nome": { "it": "Napoli Afragola", "en": "Napoli Afragola" },
+      "sintesi": {
+        "it": "Progetto di Zaha Hadid Architects, aperta nel 2017, un anno dopo la morte di Hadid. La hall è un ponte sopra i binari.",
+        "en": "Designed by Zaha Hadid Architects and opened in 2017, a year after Hadid's death. The hall is a bridge spanning the tracks."
+      },
+      "autori": ["Zaha Hadid Architects"],
+      "anni": "2017",
+      "posizione": { "lat": 40.9378, "lng": 14.3214 },
+      "inquadratura": {
+        "descrizione": {
+          "it": "Volo radente sopra la hall.",
+          "en": "A low flight over the hall."
+        },
+        "volo": "flyTo",
+        "durataMs": 8000,
+        "camera": { "center": { "lat": 40.9378, "lng": 14.3214, "altitude": 0 }, "range": 500, "tilt": 75, "heading": 0 }
+      },
+      "scheda": { "it": "schede/it/napoli-afragola.html", "en": "schede/en/napoli-afragola.html" },
+      "fonti": [],
+      "verifica": { "stato": "da_verificare", "note": "Coordinate e camera indicative." }
+    }
+  ]
+}

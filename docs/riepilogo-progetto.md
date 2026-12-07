@@ -24,12 +24,15 @@ I livelli sono due: sopra l'architettura delle stazioni, sotto l'ingegneria di g
 5. **Video**: per la Map Tiles API i video promozionali non possono superare i 30 secondi. Va verificato se lo stesso limite vale per le mappe 3D.
 6. **Tono**: le soste al binario 21 di Milano e alla strage di Bologna sono sobrie, senza effetti, musica o scia.
 7. **Peso sull'ingegneria e ramo Napoli–Bari**: il racconto dà più spazio all'ingegneria (gallerie, cavità, ponti e viadotti) che all'architettura. Il progetto comprende anche il ramo Napoli–Bari, che parte da Afragola: una linea in costruzione, da raccontare attraverso le sue opere.
+8. **Scopo**: solo divulgativo e culturale. Niente candidature, proposte ad aziende o portfolio.
+9. **Lingue**: italiano e inglese. Tutti i testi (nomi, sintesi, schede, interfaccia) esistono in entrambe le lingue.
 
-## Dati (fonti decise; schema non ancora definito)
+## Dati
 
-- **Tracciati**: OpenStreetMap, con `railway=rail`, `usage=main`, `highspeed=yes` e `tunnel=yes` / `bridge=yes` per gallerie e ponti. Si esporta in GeoJSON da overpass-turbo.eu. Va citato OpenStreetMap secondo la licenza ODbL. La query Overpass non è ancora scritta.
+- **Tracciati**: OpenStreetMap, con `railway=rail`, `usage=main`, `highspeed=yes` e `tunnel=yes` / `bridge=yes` per gallerie e ponti. Si esporta in GeoJSON da overpass-turbo.eu. Va citato OpenStreetMap secondo la licenza ODbL. La query è in `data/osm/dorsale-av.overpassql`; il risultato va salvato come `data/osm/dorsale-av.geojson`.
 - **Volumi sotterranei**: modelli glTF costruiti a mano dalle misure pubblicate, mai ricalcati dal 3D di Google.
-- **Schede**: testi in HTML, ciascuno da verificare prima della pubblicazione.
+- **Schede**: testi in HTML, uno per lingua (`schede/it/`, `schede/en/`), ciascuno da verificare prima della pubblicazione.
+- **Soste**: `data/soste.json`, validato da `data/soste.schema.json`. Ogni sosta ha nome e sintesi bilingui, livelli (sopra/sotto), tono (normale/sobrio), posizione, parametri della camera, eventuali volumi sotterranei, fonti e stato di verifica. Coordinate e camera sono per ora indicative.
 
 ## Soste e contenuti delle schede
 
@@ -54,13 +57,13 @@ I livelli sono due: sopra l'architettura delle stazioni, sotto l'ingegneria di g
 
 ## Cosa resta da fare
 
-- [ ] 1. Chiarire lo scopo del progetto.
+- [x] 1. Chiarire lo scopo del progetto. → Solo divulgativo e culturale.
 - [ ] 2. Confermare le soste ed eventualmente aggiungere Tiburtina, Napoli Centrale, Salerno o il ramo Napoli–Bari.
 - [ ] 3. Controllare la qualità del 3D su Google Earth ad Afragola, alla Mediopadana e sul ponte sul Po.
 - [ ] 4. Creare il progetto Google Cloud con la fatturazione, attivare la Maps JavaScript API, impostare un tetto di spesa e verificare il prezzo delle mappe 3D.
 - [ ] 5. Verificare che le mappe 3D funzionino con un account italiano, e il limite sui video.
-- [ ] 6. Scrivere la query Overpass ed esportare la dorsale in GeoJSON.
-- [ ] 7. Definire lo schema dei dati di soste e schede.
+- [ ] 6. Scrivere la query Overpass ed esportare la dorsale in GeoJSON. → Query scritta, da provare su overpass-turbo ed esportare.
+- [x] 7. Definire lo schema dei dati di soste e schede.
 - [ ] 8. Costruire il prototipo minimo, cioè la sola tratta Bologna–Firenze, e provarlo anche sul telefono.
-- [ ] 9. Decidere la lingua, solo italiano oppure anche inglese.
+- [x] 9. Decidere la lingua, solo italiano oppure anche inglese. → Italiano e inglese; serve anche un selettore di lingua nell'interfaccia.
 - [ ] 10. Progettare l'usabilità: pausa, salto alla sosta successiva, barra di avanzamento, schede che salgono dal basso sul telefono, modalità leggera, versione con movimento ridotto, descrizione testuale per i lettori di schermo.

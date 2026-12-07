@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "soste.schema.json",
+  "title": "Soste della visita guidata",
+  "description": "Stazioni, opere e tratte della dorsale AV Torino–Salerno. Ogni testo è bilingue (it, en).",
+  "type": "object",
+  "required": ["versione", "soste"],
+  "properties": {
+    "versione": { "type": "integer" },
+    "soste": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sosta" }
+    }
+  },
+  "$defs": {
+    "testo": {
+      "description": "Testo in italiano e in inglese.",
+      "type": "object",
+      "required": ["it", "en"],
+      "properties": {
+        "it": { "type": "string" },
+        "en": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "punto": {
+      "description": "Coordinate WGS84; altitude in metri, relativa al suolo.",
+      "type": "object",
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": { "type": "number", "minimum": 36, "maximum": 47.5 },
+        "lng": { "type": "number", "minimum": 6, "maximum": 19 },
+        "altitude": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "camera": {
+      "description": "Parametri per flyCameraTo / flyCameraAround di Map3DElement.",
+      "type": "object",
+      "required": ["center", "range", "tilt", "heading"],
+      "properties": {
+        "center": { "$ref": "#/$defs/punto" },
+        "range": { "type": "number", "exclusiveMinimum": 0, "description": "Distanza della camera dal centro, in metri." },
+        "tilt": { "type": "number", "minimum": 0, "maximum": 90 },
+        "heading": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+      },
+      "additionalProperties": false
+    },
+    "fonte": {
+      "type": "object",
+      "required": ["titolo"],
+      "properties": {
+        "titolo": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "consultata": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "sosta": {
+      "type": "object",
+      "required": ["id", "ordine", "tipo", "livelli", "tono", "nome", "sintesi", "posizione", "inquadratura", "scheda", "fonti", "verifica"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "ordine": { "type": "integer", "minimum": 1 },
+        "tipo": { "enum": ["stazione", "opera", "tratta"] },
+        "livelli": {
+          "description": "sopra = architettura in superficie; sotto = gallerie, cavità, ponti e opere d'ingegneria.",
+          "type": "array",
+          "items": { "enum": ["sopra", "sotto"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tono": {
+          "description": "sobrio = niente effetti, musica né scia (binario 21, strage di Bologna).",
+          "enum": ["normale", "sobrio"]
+        },
+        "nome": { "$ref": "#/$defs/testo" },
+        "sintesi": { "$ref": "#/$defs/testo" },
+        "memoria": { "$ref": "#/$defs/testo" },
+        "autori": { "type": "array", "items": { "type": "string" } },
+        "anni": { "type": "string", "description": "Testo libero: \"2013\", \"1912–1931\"." },
+        "posizione": { "$ref": "#/$defs/punto" },
+        "tratta": {
+          "description": "Solo per tipo = tratta: soste di inizio e fine.",
+          "type": "object",
+          "required": ["da", "a"],
+          "properties": {
+            "da": { "type": "string" },
+            "a": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "inquadratura": {
+          "type": "object",
+          "required": ["descrizione", "volo", "camera"],
+          "properties": {
+            "descrizione": { "$ref": "#/$defs/testo" },
+            "volo": { "enum": ["flyTo", "flyAround"] },
+            "durataMs": { "type": "integer", "minimum": 0 },
+            "giri": { "type": "number", "description": "Solo per flyAround." },
+            "camera": { "$ref": "#/$defs/camera" }
+          },
+          "additionalProperties": false
+        },
+        "sotterranei": {
+          "description": "Volumi glTF costruiti a mano dalle misure pubblicate, mai ricalcati dal 3D di Google.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "nome", "posizione"],
+            "properties": {
+              "id": { "type": "string" },
+              "nome": { "$ref": "#/$defs/testo" },
+              "modello": { "type": "string", "description": "Percorso del file .glb; assente finché il modello non esiste." },
+              "posizione": { "$ref": "#/$defs/punto" },
+              "misure": {
+                "type": "object",
+                "properties": {
+                  "lunghezza_m": { "type": "number" },
+                  "larghezza_m": { "type": "number" },
+                  "profondita_m": { "type": "number" },
+                  "copertura_max_m": { "type": "number" }
+                },
+                "additionalProperties": false
+              },
+              "fonti": { "type": "array", "items": { "$ref": "#/$defs/fonte" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "scheda": {
+          "description": "Percorsi dei testi HTML della scheda, uno per lingua.",
+          "type": "object",
+          "required": ["it", "en"],
+          "properties": {
+            "it": { "type": "string" },
+            "en": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "fonti": { "type": "array", "items": { "$ref": "#/$defs/fonte" } },
+        "verifica": {
+          "description": "Nessuna sosta va pubblicata finché stato non è verificato.",
+          "type": "object",
+          "required": ["stato"],
+          "properties": {
+            "stato": { "enum": ["da_verificare", "verificato"] },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
